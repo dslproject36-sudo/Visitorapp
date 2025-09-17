@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Visitor Gate Pass</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+        }
+        h2 {
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Visitor Gate Pass</h2>
+    <div>
+        <div class="form-group">
+            <label for="name">Visitor Name:</label>
+            <input type="text" id="name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" placeholder="Enter phone number">
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="Enter email">
+        </div>
+        <div class="form-group">
+            <label for="address">Address:</label>
+            <textarea id="address" rows="3" placeholder="Enter address"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="host">Whom to Meet:</label>
+            <input type="text" id="host" placeholder="Enter host name">
+        </div>
+        <div class="form-group">
+            <label for="remarks">Remarks:</label>
+            <textarea id="remarks" rows="2" placeholder="Enter remarks"></textarea>
+        </div>
+
+        <button onclick="printPass()">Print Visitor Pass</button>
+    </div>
+
+    <script>
+        function printPass() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            const host = document.getElementById('host').value;
+            const remarks = document.getElementById('remarks').value;
+
+            let printContent = `
+                <h2 style="text-align:center;">Visitor Gate Pass</h2>
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Phone:</strong> ${phone}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Address:</strong> ${address}</p>
+                <p><strong>Whom to Meet:</strong> ${host}</p>
+                <p><strong>Remarks:</strong> ${remarks}</p>
+                <hr>
+                <p style="text-align:center;">Thank you for visiting!</p>
+            `;
+
+            let printWindow = window.open('', '', 'height=600,width=400');
+            printWindow.document.write('<html><head><title>Print Visitor Pass</title></head><body>');
+            printWindow.document.write(printContent);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        }
+    </script>
+</body>
+</html>
